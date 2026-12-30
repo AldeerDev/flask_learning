@@ -2,7 +2,7 @@ from flask import Flask, request, render_template
 
 from config import Config
 from app.extensions import db
-
+from app.models import Task
 
 def create_app():
 
@@ -32,4 +32,8 @@ def create_app():
 
         return render_template("crear.html")
 
+
+    with app.app_context():
+        db.create_all()
+        
     return app
