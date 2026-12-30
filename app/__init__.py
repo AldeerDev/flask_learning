@@ -16,7 +16,12 @@ def create_app():
 
             titulo = request.form.get("titulo")
 
-            return f"Tarea recibida: {titulo}"
+            return f"Recibido mediante POST: {titulo}"
+
+        titulo = request.args.get("titulo")
+
+        if titulo:
+            return f"Recibido mediante GET: {titulo}"
 
         return render_template("crear.html")
 
