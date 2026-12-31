@@ -9,5 +9,15 @@
     <h1>Mi gestor de tareas</h1>
 
     <p>Bienvenidos a tu aplicación</p>
+
+    <ul>
+        {% for tarea in tareas %}
+
+            <li>{{ tarea.title }}</li>
+
+        {% else %}
+            <li>No hay tareas registradas.</li>
+        {% endfor %}
+    </ul>
 </body>
 </html>

@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template
 
+from app.models.task import Task
 
 tasks_bp = Blueprint(
     "tasks",
@@ -10,4 +11,6 @@ tasks_bp = Blueprint(
 
 @tasks_bp.route("/")
 def index():
-    return render_template("tasks.html")
+    tareas =  Task.query.all()
+
+    return render_template("tasks.html", tareas=tareas)
