@@ -1,4 +1,4 @@
-from flask import Blueprint
+from flask import Blueprint, render_template
 
 
 tasks_bp = Blueprint(
@@ -10,4 +10,4 @@ tasks_bp = Blueprint(
 
 @tasks_bp.route("/")
 def index():
-    return "Listado de tareas"
+    return render_template("tasks.html")
